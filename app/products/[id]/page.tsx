@@ -1,10 +1,26 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
+import Reviews from "./Reviews";
 
 // Pre-build one static page per product at build time.
 export function generateStaticParams() {
     return products.map((product) => ({ id: product.id }));
+}
+import type { Metadata } from "next";
+
+export function generateMetadata({
+    params,
+}: {
+    params: { id: string };
+}): Metadata {
+    const product = getProduct(params.id);
+    if (!product) return { title: "Product not found | ShipYard" };
+
+    return {
+        title: `${product.name} | ShipYard`,
+        description: product.tagline,
+    };
 }
 
 export default function ProductPage({ params }: { params: { id: string } }) {
@@ -38,6 +54,8 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                     </ul>
                 </div>
             </article>
+
+            <Reviews productId={product.id} />
         </main>
     );
 }
