@@ -15,19 +15,6 @@ export interface Product {
 
 export const products: Product[] = [
     {
-        id: "wave-runner",
-        name: "Wave Runner",
-        tagline: "Everyday running sneakers built for long miles.",
-        price: 129,
-        category: "Sneakers",
-        emoji: "👟",
-        accent: "#6c8cff",
-        description:
-            "A lightweight daily trainer with a springy foam midsole and a breathable knit upper.",
-        specs: ["Knit upper", "Foam midsole", "320g per shoe", "Unisex sizing"],
-        image: "/products/wave-runner.png",
-    },
-    {
         id: "pulse-buds",
         name: "Pulse Buds",
         tagline: "Wireless earbuds with deep, clean bass.",
@@ -51,7 +38,7 @@ export const products: Product[] = [
         description:
             "A quiet, rechargeable handheld fan with adjustable speeds and a lightweight design.",
         specs: ["3 speed settings", "USB-C rechargeable", "Up to 8h runtime", "Lightweight design"],
-        image: "/products/fan.png",
+        image: "/products/fan.jpg",
     },
     {
         id: "keyboard",
