@@ -2,19 +2,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
 import Reviews from "./Reviews";
-
+import type { Metadata } from "next";
 // Pre-build one static page per product at build time.
 export function generateStaticParams() {
     return products.map((product) => ({ id: product.id }));
 }
-import type { Metadata } from "next";
 
-export function generateMetadata({
+export const dynamicParams = false;
+
+export async function generateMetadata({
     params,
 }: {
-    params: { id: string };
-}): Metadata {
-    const product = getProduct(params.id);
+    params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+    const { id } = await params;
+    const product = getProduct(id);
     if (!product) return { title: "Product not found | ShipYard" };
 
     return {
@@ -23,8 +25,9 @@ export function generateMetadata({
     };
 }
 
-export default function ProductPage({ params }: { params: { id: string } }) {
-    const product = getProduct(params.id);
+export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
+    const product = getProduct(id);
 
     // If the id in the URL matches no product, show the 404 page.
     if (!product) {
