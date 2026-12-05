@@ -43,7 +43,7 @@ export default function ReviewList({ productId }: { productId: string }) {
     }
 
     return (
-        <ol aria-label="Sample customer reviews">
+        <ol label="Sample customer reviews">
             {reviews.map((review) => (
                 <li key={review.author}>
                     <h3>{review.author}</h3>
